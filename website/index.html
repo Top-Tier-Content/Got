@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>got — an interactive shell for git</title>
+  <meta name="description" content="got is an interactive shell for git. Type git commands without typing “git”, with tab completion, history, command chaining and redirection. Free software under the GNU GPL.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="watermark" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a class="brand" href="#top"><img src="favicon.svg" alt="" width="28" height="28"> got</a>
+    <nav>
+      <a href="#install">Install</a>
+      <a href="#usage">Usage</a>
+      <a href="#security">Security</a>
+      <a href="#status">Status</a>
+      <a href="https://github.com/Top-Tier-Content/Got/wiki">Wiki</a>
+      <a href="https://github.com/Top-Tier-Content/Got">GitHub</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <h1>got</h1>
+      <p class="tagline">An interactive shell for git.<br>Stop typing <code>git</code> in front of every command.</p>
+      <div class="install-box">
+        <code id="install-cmd">pipx install got-shell</code>
+        <button type="button" class="copy" data-copy="install-cmd" aria-label="Copy install command">Copy</button>
+      </div>
+      <p class="buttons">
+        <a class="button primary" href="#install">Get started</a>
+        <a class="button" href="https://github.com/Top-Tier-Content/Got">View source</a>
+      </p>
+    </section>
+
+    <section class="terminal" aria-label="Example session">
+      <div class="terminal-bar"><span></span><span></span><span></span></div>
+<pre><span class="dim">$</span> got
+<span class="dim">got 0.1.0 (git version 2.51.0). Type git commands without "git". "exit" or Ctrl-D to leave.</span>
+<b>got</b> <span class="br">(main)</span>&gt; status --short
+<span class="mod"> M</span> README.md
+<b>got</b> <span class="br">(main)</span>&gt; add README.md
+<b>got</b> <span class="br">(main)</span>&gt; commit -m "Update the README"
+[main 4f2c1d9] Update the README
+ 1 file changed, 3 insertions(+)
+<b>got</b> <span class="br">(main)</span>&gt; sw<span class="tab">⇥</span>itch -c feature/login &amp;&amp; log --oneline -1 &gt; head.txt
+Switched to a new branch 'feature/login'
+<b>got</b> <span class="br">(feature/login)</span>&gt; exit
+<span class="dim">$</span></pre>
+    </section>
+
+    <section class="features">
+      <h2>Why got</h2>
+      <div class="grid">
+        <article>
+          <h3>All of git, unchanged</h3>
+          <p>got runs the git already on your system with exactly what you typed. Every command, alias and hook works, and the pager, your editor and <code>rebase -i</code> behave as usual.</p>
+        </article>
+        <article>
+          <h3>Tab completion</h3>
+          <p>Subcommands, options, branches, tags, remotes and files. got asks your installed git, so completion always matches your version and aliases.</p>
+        </article>
+        <article>
+          <h3>History</h3>
+          <p>Up and Down recall commands, Ctrl-R searches them, and history survives between sessions. Start a line with a space to keep it out.</p>
+        </article>
+        <article>
+          <h3>Chaining and redirection</h3>
+          <p>Run several commands with <code>;</code> <code>&amp;&amp;</code> <code>||</code>, save output with <code>&gt;</code> <code>&gt;&gt;</code>, and read input with <code>&lt;</code>, just like in bash.</p>
+        </article>
+        <article>
+          <h3>Only git</h3>
+          <p>No shell is ever involved. Every command on a line is a git command, and pipes and background jobs are refused.</p>
+        </article>
+        <article>
+          <h3>Everywhere</h3>
+          <p>One program for Linux, macOS and Windows. Free software, licensed under the GNU GPL version 3 or later.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="install">
+      <h2>Install</h2>
+      <p>You need <strong>git</strong> and <strong>Python 3.11 or newer</strong>. The recommended installer is <a href="https://pipx.pypa.io/">pipx</a>, which keeps command-line tools isolated and puts them on your <code>PATH</code>.</p>
+      <pre class="code">pipx install got-shell</pre>
+      <p>Don't have pipx yet?</p>
+      <div class="tabs" role="tablist">
+        <button type="button" role="tab" aria-selected="true" data-tab="linux">Linux</button>
+        <button type="button" role="tab" aria-selected="false" data-tab="macos">macOS</button>
+        <button type="button" role="tab" aria-selected="false" data-tab="windows">Windows</button>
+      </div>
+      <div class="tab-panel" data-panel="linux">
+        <pre class="code"><span class="dim"># Debian / Ubuntu</span>
+sudo apt install pipx
+<span class="dim"># Fedora / RHEL / Rocky / Alma</span>
+sudo dnf install pipx
+
+pipx ensurepath
+pipx install got-shell</pre>
+      </div>
+      <div class="tab-panel" data-panel="macos" hidden>
+        <pre class="code">brew install pipx
+pipx ensurepath
+pipx install got-shell</pre>
+      </div>
+      <div class="tab-panel" data-panel="windows" hidden>
+        <pre class="code"><span class="dim"># Install Python from python.org first ("Add python.exe to PATH")</span>
+py -m pip install --user pipx
+py -m pipx ensurepath
+pipx install got-shell</pre>
+      </div>
+      <p class="note">Open a new terminal after <code>pipx ensurepath</code>. Upgrade with <code>pipx upgrade got-shell</code>; remove with <code>pipx uninstall got-shell</code>.</p>
+    </section>
+
+    <section id="usage">
+      <h2>Usage</h2>
+      <p>Run <code>got</code> in a repository and type git commands without <code>git</code>. Type <code>exit</code> or press Ctrl-D to return to your shell.</p>
+      <div class="two-col">
+        <table>
+          <caption>Keys</caption>
+          <tr><th>Tab</th><td>Complete the current word</td></tr>
+          <tr><th>Up / Down</th><td>Previous / next command</td></tr>
+          <tr><th>Ctrl-R</th><td>Search history</td></tr>
+          <tr><th>Ctrl-C</th><td>Clear the line, or stop the running command and the rest of the line</td></tr>
+          <tr><th>Ctrl-D, <code>exit</code></th><td>Leave got</td></tr>
+        </table>
+        <table>
+          <caption>Typing commands</caption>
+          <tr><th><code>'…'</code></th><td>Text kept exactly as typed</td></tr>
+          <tr><th><code>"…"</code></th><td>Keeps spaces; expands <code>$VARS</code></td></tr>
+          <tr><th><code>$NAME</code></th><td>Environment variable</td></tr>
+          <tr><th><code>~</code></th><td>Your home directory</td></tr>
+          <tr><th><code>*.txt</code></th><td>File name patterns</td></tr>
+        </table>
+        <table>
+          <caption>Several commands</caption>
+          <tr><th><code>a ; b</code></th><td>Run <code>a</code>, then <code>b</code></td></tr>
+          <tr><th><code>a &amp;&amp; b</code></th><td>Run <code>b</code> if <code>a</code> succeeded</td></tr>
+          <tr><th><code>a || b</code></th><td>Run <code>b</code> if <code>a</code> failed</td></tr>
+        </table>
+        <table>
+          <caption>Redirection</caption>
+          <tr><th><code>&gt; file</code></th><td>Write output to a file</td></tr>
+          <tr><th><code>&gt;&gt; file</code></th><td>Add output to the end of a file</td></tr>
+          <tr><th><code>&lt; file</code></th><td>Read input from a file</td></tr>
+        </table>
+      </div>
+      <p>Full details are in the <a href="https://github.com/Top-Tier-Content/Got#readme">README</a> and the <a href="https://github.com/Top-Tier-Content/Got/wiki">wiki</a>.</p>
+    </section>
+
+    <section id="security">
+      <h2>Security</h2>
+      <ul class="checks">
+        <li><strong>No shell, ever.</strong> got splits your line itself and starts git directly. Every part of <code>a &amp;&amp; b</code> or <code>a ; b</code> is a git command; <code>|</code> and <code>&amp;</code> are refused; <code>$(…)</code> and backticks are plain text.</li>
+        <li><strong>Redirection with your permissions.</strong> <code>&gt;</code>, <code>&gt;&gt;</code> and <code>&lt;</code> read and write files exactly as your normal shell would.</li>
+        <li><strong>Tab never runs your text.</strong> Completion only runs git with fixed, read-only arguments, and never asks aliases or external programs for options.</li>
+        <li><strong>Private history.</strong> The history file is readable only by you, and lines starting with a space aren't saved.</li>
+      </ul>
+      <p class="note">got is not a sandbox: git itself can run programs through aliases, hooks and settings, exactly as it can from your normal shell. To give someone restricted git access, use <a href="https://git-scm.com/docs/git-shell"><code>git-shell</code></a>.</p>
+    </section>
+
+    <section id="status">
+      <h2>Status</h2>
+      <p>got is provided <strong>as-is, with no warranty of any kind</strong>, not even that it works as described. You use it at your own risk. There is no support: issues, bug reports, feature requests, security reports and pull requests are not accepted. You're free to use, study, change, fork and share got under the terms of the GNU General Public License version 3 or later.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Copyright © 2026 Top Tier Content. got is free software, provided without warranty, licensed under the <a href="https://www.gnu.org/licenses/gpl-3.0.html">GNU General Public License v3.0 or later</a>.</p>
+    <p><a href="https://github.com/Top-Tier-Content/Got">Source</a> · <a href="https://github.com/Top-Tier-Content/Got/wiki">Wiki</a> · <a href="https://pypi.org/project/got-shell/">PyPI</a> · <a href="https://github.com/Top-Tier-Content/Got/blob/main/CHANGELOG.md">Changelog</a></p>
+  </footer>
+
+  <script>
+    document.querySelectorAll('.copy').forEach(function (button) {
+      button.addEventListener('click', function () {
+        var text = document.getElementById(button.dataset.copy).textContent;
+        var done = function () { button.textContent = 'Copied'; setTimeout(function () { button.textContent = 'Copy'; }, 1500); };
+        if (navigator.clipboard) { navigator.clipboard.writeText(text).then(done, function () {}); }
+      });
+    });
+    document.querySelectorAll('[data-tab]').forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        document.querySelectorAll('[data-tab]').forEach(function (t) { t.setAttribute('aria-selected', t === tab); });
+        document.querySelectorAll('[data-panel]').forEach(function (p) { p.hidden = p.dataset.panel !== tab.dataset.tab; });
+      });
+    });
+  </script>
+</body>
+</html>
